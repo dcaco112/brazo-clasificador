@@ -1,0 +1,18 @@
+# PlatformIO: compilaciones y librerías descargadas (se regeneran solas)
+.pio/
+
+# VS Code: se conserva solo la lista de extensiones recomendadas
+.vscode/*
+!.vscode/extensions.json
+
+# Credenciales y datos sensibles
+.env
+.env.*
+secrets.h
+*.pem
+*.key
+
+# Archivos del sistema
+Thumbs.db
+Desktop.ini
+.DS_Store
