@@ -1,6 +1,54 @@
 #include "Brazo.h"
-#include "Config.h"
+
+
+Brazo::Brazo() : servo1(DIRECCION_PCA9685) {
+}
 
 void Brazo::iniciar() {
-  // TODO: inicializar el PCA9685
+  // Realiza los calculos para hacer PWM 
+  uint16_t periodo = 1000000UL / FRECUENCIA_SERVO_HZ;
+
+  ticks_min = (uint32_t)PULSO_MIN * 4096 / periodo;
+  ticks_max = (uint32_t)PULSO_MAX * 4096 / periodo;
+
+  servo1.begin();
+  servo1.setPWMFreq(FRECUENCIA_SERVO_HZ);
+  
+  for (uint8_t i = 0; i < NUM_SERVOS; i++) {
+    angulos[i] = limitarAngulo(i, POS_INICIAL[i]);
+    escribir(i, angulos[i]);
+  }
+}
+
+void Brazo::moveTo(uint8_t s, uint8_t g) {
+  if (s >= NUM_SERVOS) {return;}
+
+  uint8_t destino = limitarAngulo(s, g);
+  while (angulos[s] != destino) {
+    uint8_t nuevo_angulo;
+    if (destino > angulos[s]) { nuevo_angulo = angulos[s] + 1;}
+    else { nuevo_angulo = angulos[s] - 1;}
+
+    angulos[s] = nuevo_angulo;
+    Serial.println(F("Angulo actual: "));
+    Serial.println(angulos[s]);
+    escribir(s, nuevo_angulo);
+    delay(15);
+  }
+}
+
+uint8_t Brazo::getAngulo(uint8_t s) {
+  return angulos[s];
+}
+
+void Brazo::escribir(uint8_t s, uint8_t g) {
+
+  uint16_t ticks = map(g, 0, 180, ticks_min, ticks_max);
+  servo1.setPWM(s, 0, ticks);
+  Serial.println(F("Moviendo a: "));
+  Serial.println(ticks);
+}
+
+uint8_t Brazo::limitarAngulo(uint8_t s, uint8_t g) {
+  return constrain(g, ANGULO_MIN[s], ANGULO_MAX[s]);
 }

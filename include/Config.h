@@ -1,27 +1,49 @@
 #pragma once
 #include <Arduino.h>
 
-// ---------- Sensor TCS3200 ----------
-constexpr uint8_t PIN_TCS_S0  = 4;
-constexpr uint8_t PIN_TCS_S1  = 5;
-constexpr uint8_t PIN_TCS_S2  = 6;
-constexpr uint8_t PIN_TCS_S3  = 7;
-constexpr uint8_t PIN_TCS_OUT = 8;
+// ---------- Pines ----------
+constexpr uint8_t PIN_BOTON = 2;  
 
-// ---------- PCA9685 (I2C: A4 = SDA, A5 = SCL) ----------
-constexpr uint8_t  PCA_DIRECCION   = 0x40;
-constexpr uint16_t SERVO_FREQ_HZ   = 50;
-constexpr uint16_t SERVO_PULSO_MIN = 500;    // µs, ajustar según tu servo
-constexpr uint16_t SERVO_PULSO_MAX = 2500;   // µs, ajustar según tu servo
+constexpr uint8_t PIN_SENSOR_S0 = 4;
+constexpr uint8_t PIN_SENSOR_S1 = 5;
+constexpr uint8_t PIN_SENSOR_S2 = 6;
+constexpr uint8_t PIN_SENSOR_S3 = 7;
+constexpr uint8_t PIN_SENSOR_OUT = 8;
+constexpr uint8_t PIN_SENSOR_LED = 9;  // LED de iluminacion del propio sensor
 
-// Canales del PCA9685 asignados a cada articulación
-constexpr uint8_t CH_BASE      = 0;
-constexpr uint8_t CH_HOMBRO    = 1;
-constexpr uint8_t CH_CODO      = 2;
-constexpr uint8_t CH_MUNECA_V  = 3;
-constexpr uint8_t CH_MUNECA_R  = 4;
-constexpr uint8_t CH_PINZA     = 5;
+constexpr uint8_t PIN_LED_ROJO = 10;
+constexpr uint8_t PIN_LED_VERDE = 11;
+constexpr uint8_t PIN_LED_AZUL = 12;
+constexpr uint8_t PIN_LED_AMARILLO = 13;  // Color no reconocido
 
-// ---------- LCD ----------
+// ---------- I2C ----------
+constexpr uint8_t DIRECCION_PCA9685 = 0x40;
+constexpr uint8_t DIRECCION_LCD = 0x27;
 constexpr uint8_t LCD_COLUMNAS = 16;
-constexpr uint8_t LCD_FILAS    = 2;
+constexpr uint8_t LCD_FILAS = 2;
+
+// ---------- Servos (SG90, 180 grados) ----------
+constexpr uint16_t FRECUENCIA_SERVO_HZ = 50;
+constexpr uint16_t PULSO_MIN = 600;   // Pulso para 0 grados.
+constexpr uint16_t PULSO_MAX = 2400;  // Pulso para 180 grados.
+constexpr uint8_t RANGO_SERVO_GRADOS = 180;
+
+// El numero de cada articulacion coincide con su canal en el PCA9685
+enum Articulacion : uint8_t {
+  ART_BASE = 0,
+  ART_HOMBRO,
+  ART_CODO,
+  ART_MUNECA_VERTICAL,
+  ART_MUNECA_ROTACION,
+  ART_PINZA
+};
+constexpr uint8_t NUM_SERVOS = 6;
+
+// Limites seguros por articulacion, en el mismo orden que la enumeracion. PROVISIONALES
+constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {10, 20, 20, 10, 0, 60};
+constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {170, 160, 160, 170, 180, 120};
+constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90, 90, 90};
+
+// Pinza. PROVISIONAL: calibrar sin caja antes de cerrarla sobre una
+constexpr uint8_t PINZA_ABIERTA_GRADOS = 80;
+constexpr uint8_t PINZA_CERRADA_GRADOS = 100;

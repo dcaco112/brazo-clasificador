@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include "Config.h"
 #include "Brazo.h"
 
 Brazo brazo;
@@ -8,4 +9,7 @@ void setup() {
   brazo.iniciar();
 }
 
-void loop() {}
+void loop() {
+  brazo.moveTo(ART_BASE, 50);
+  delay(1000);
+}
