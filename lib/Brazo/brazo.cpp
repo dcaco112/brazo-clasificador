@@ -45,8 +45,10 @@ void Brazo::escribir(uint8_t s, uint8_t g) {
 
   uint16_t ticks = map(g, 0, 180, ticks_min, ticks_max);
   servo1.setPWM(s, 0, ticks);
+  Serial.print(F("Moviendo servo"));
+  Serial.println(s);
   Serial.println(F("Moviendo a: "));
-  Serial.println(ticks);
+  Serial.println(g);
 }
 
 uint8_t Brazo::limitarAngulo(uint8_t s, uint8_t g) {
