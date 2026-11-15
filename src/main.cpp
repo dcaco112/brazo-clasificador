@@ -17,4 +17,7 @@ void setup() {
 }
 
 void loop() {
+  brazo.abrirPinza();
+  brazo.cerrarPinza();
+  delay(5000);
 }

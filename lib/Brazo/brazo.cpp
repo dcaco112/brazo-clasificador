@@ -26,8 +26,8 @@ void Brazo::moveTo(uint8_t s, uint8_t g) {
   uint8_t destino = limitarAngulo(s, g);
   while (angulos[s] != destino) {
     uint8_t nuevo_angulo;
-    if (destino > angulos[s]) { nuevo_angulo = angulos[s] + 1;}
-    else { nuevo_angulo = angulos[s] - 1;}
+    if (destino > angulos[s]) { nuevo_angulo = angulos[s] + PASO_GRADOS;}
+    else { nuevo_angulo = angulos[s] - PASO_GRADOS;}
 
     angulos[s] = nuevo_angulo;
     Serial.println(F("Angulo actual: "));
@@ -37,15 +37,11 @@ void Brazo::moveTo(uint8_t s, uint8_t g) {
   }
 }
 
-uint8_t Brazo::getAngulo(uint8_t s) {
-  return angulos[s];
-}
-
 void Brazo::escribir(uint8_t s, uint8_t g) {
 
   uint16_t ticks = map(g, 0, 180, ticks_min, ticks_max);
   servo1.setPWM(s, 0, ticks);
-  Serial.print(F("Moviendo servo"));
+  Serial.print(F("Moviendo servo "));
   Serial.println(s);
   Serial.println(F("Moviendo a: "));
   Serial.println(g);
@@ -53,4 +49,12 @@ void Brazo::escribir(uint8_t s, uint8_t g) {
 
 uint8_t Brazo::limitarAngulo(uint8_t s, uint8_t g) {
   return constrain(g, ANGULO_MIN[s], ANGULO_MAX[s]);
+}
+
+void Brazo::abrirPinza() {
+  moveTo(ART_PINZA, PINZA_ABIERTA_GRADOS);
+}
+
+void Brazo::cerrarPinza() {
+  moveTo(ART_PINZA, PINZA_CERRADA_GRADOS);
 }

@@ -14,6 +14,10 @@ class Brazo {
 
     uint8_t getAngulo(uint8_t s);
 
+    void abrirPinza();
+
+    void cerrarPinza();
+
   private:
     uint8_t limitarAngulo(uint8_t s, uint8_t g);
     void escribir(uint8_t s, uint8_t g);

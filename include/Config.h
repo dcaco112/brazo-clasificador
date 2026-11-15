@@ -26,9 +26,10 @@ constexpr uint8_t LCD_FILAS = 2;
 constexpr uint16_t FRECUENCIA_SERVO_HZ = 50;
 constexpr uint16_t PULSO_MIN = 600;   // Pulso para 0 grados.
 constexpr uint16_t PULSO_MAX = 2400;  // Pulso para 180 grados.
-constexpr uint8_t RANGO_SERVO_GRADOS = 180;
+constexpr uint8_t RANGO_SERVO_GRADOS = 180; 
+constexpr uint8_t PASO_GRADOS = 1;            
 
-// El numero de cada articulacion coincide con su canal en el PCA9685
+// El numero de cada articulacion
 enum Articulacion : uint8_t {
   ART_BASE = 0,
   ART_HOMBRO,
@@ -39,11 +40,11 @@ enum Articulacion : uint8_t {
 };
 constexpr uint8_t NUM_SERVOS = 6;
 
-// Limites seguros por articulacion, en el mismo orden que la enumeracion. PROVISIONALES
+// Limites seguros por articulacion
 constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {10, 20, 20, 10, 0, 60};
 constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {170, 160, 160, 170, 180, 120};
 constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90, 90, 90};
 
-// Pinza. PROVISIONAL: calibrar sin caja antes de cerrarla sobre una
+// Pinza.
 constexpr uint8_t PINZA_ABIERTA_GRADOS = 80;
 constexpr uint8_t PINZA_CERRADA_GRADOS = 100;
