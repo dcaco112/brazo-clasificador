@@ -1,7 +1,7 @@
 #include "Brazo.h"
 
 
-Brazo::Brazo() : servo1(DIRECCION_PCA9685) {
+Brazo::Brazo() : servo1(0x40) {
 }
 
 void Brazo::iniciar() {
@@ -26,8 +26,8 @@ void Brazo::moveTo(uint8_t s, uint8_t g) {
   uint8_t destino = limitarAngulo(s, g);
   while (angulos[s] != destino) {
     uint8_t nuevo_angulo;
-    if (destino > angulos[s]) { nuevo_angulo = angulos[s] + PASO_GRADOS;}
-    else { nuevo_angulo = angulos[s] - PASO_GRADOS;}
+    if (destino > angulos[s]) { nuevo_angulo = angulos[s] + 1;}
+    else { nuevo_angulo = angulos[s] - 1;}
 
     angulos[s] = nuevo_angulo;
     Serial.println(F("Angulo actual: "));
@@ -41,10 +41,10 @@ void Brazo::irAPose(IdPose id) {
   if (id >= NUM_POSES) {return;}
 
   Serial.print(F("Yendo a pose "));
-  Serial.println((uint8_t)id);
+  Serial.println(id);
 
   for (uint8_t i = 0; i < ART_PINZA; i++) {
-    moveTo(i, POSES[i].angulos[i]);
+    moveTo(i, POSES[id].angulos[i]);
   }
 }
 

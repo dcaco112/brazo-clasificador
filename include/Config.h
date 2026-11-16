@@ -9,25 +9,16 @@ constexpr uint8_t PIN_SENSOR_S1 = 5;
 constexpr uint8_t PIN_SENSOR_S2 = 6;
 constexpr uint8_t PIN_SENSOR_S3 = 7;
 constexpr uint8_t PIN_SENSOR_OUT = 8;
-constexpr uint8_t PIN_SENSOR_LED = 9;  // LED de iluminacion del propio sensor
 
 constexpr uint8_t PIN_LED_ROJO = 10;
 constexpr uint8_t PIN_LED_VERDE = 11;
 constexpr uint8_t PIN_LED_AZUL = 12;
 constexpr uint8_t PIN_LED_AMARILLO = 13;  // Color no reconocido
 
-// ---------- I2C ----------
-constexpr uint8_t DIRECCION_PCA9685 = 0x40;
-constexpr uint8_t DIRECCION_LCD = 0x27;
-constexpr uint8_t LCD_COLUMNAS = 16;
-constexpr uint8_t LCD_FILAS = 2;
-
 // ---------- Servos (SG90, 180 grados) ----------
 constexpr uint16_t FRECUENCIA_SERVO_HZ = 50;
 constexpr uint16_t PULSO_MIN = 600;   // Pulso para 0 grados.
 constexpr uint16_t PULSO_MAX = 2400;  // Pulso para 180 grados.
-constexpr uint8_t RANGO_SERVO_GRADOS = 180; 
-constexpr uint8_t PASO_GRADOS = 1;            
 
 // El numero de cada servo (CON NOMBRE DE ARTICULACIÓN)
 enum Articulacion : uint8_t {
@@ -75,5 +66,24 @@ constexpr Pose POSES[NUM_POSES] = {
   {{140, 70, 110}},  // SOBRE_AZUL
   {{140, 110, 70}},  // AZUL
   {{0, 0, 0}},  // SOBRE_VERDE
-  {{0, 0, 0}},  // VERDE
+  {{0, 0, 0}}  // VERDE
+};
+
+// Valores de cada unos de los colores (SENSOR TCS320)
+
+enum idColores : uint8_t {
+  ROJO = 0,
+  AZUL,
+  VERDE,
+  NINGUNO
+};
+
+struct Colores {
+  uint8_t valores[NINGUNO];
+};
+
+constexpr Colores COLORES[NINGUNO] = {
+  {{0, 0, 0}},
+  {{1, 1, 1}},
+  {{2, 2, 2}}
 };

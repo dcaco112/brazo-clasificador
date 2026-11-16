@@ -19,6 +19,6 @@ void setup() {
 
 void loop() {
   brazo.irAPose(POSE_REPOSO);
-  brazo.irAPose(POSE_SOBRE_RECOGIDA);
-  delay(20000);
+  brazo.irAPose(POSE_SOBRE_VERDE);
+  delay(40000);
 }

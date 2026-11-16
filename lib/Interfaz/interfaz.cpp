@@ -1,7 +1,7 @@
 #include "interfaz.h"
 #include <LiquidCrystal_I2C.h>
 
-Interfaz::Interfaz() : lcd (DIRECCION_LCD, LCD_COLUMNAS, LCD_FILAS) {}
+Interfaz::Interfaz() : lcd (0x27, 16, 2) {}
 
 void Interfaz::iniciar() {
     lcd.init();

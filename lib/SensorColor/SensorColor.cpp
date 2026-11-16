@@ -1,0 +1,65 @@
+#include "SensorColor.h"
+
+SensorColor::SensorColor() {};
+
+uint8_t SensorColor::medirColor() {
+    uint8_t r = medirRojo();
+    delay(15);
+    uint8_t a = medirAzul();
+    delay(15);
+    uint8_t v = medirVerde();
+    delay(15);
+
+    Serial.print(F("r "));
+    Serial.print(r);
+    Serial.print(F("--- a "));
+    Serial.print(a);
+    Serial.print(F("--- v "));
+    Serial.println(v);
+
+}
+
+uint8_t SensorColor::medirRojo() {
+    long suma = 0;
+    uint8_t muestras = 10;
+
+    digitalWrite(PIN_SENSOR_S2, LOW);
+    digitalWrite(PIN_SENSOR_S3, LOW);
+
+    for(uint8_t i = 0; i < muestras; i++) {
+        suma += pulseIn(PIN_SENSOR_OUT, LOW);
+        delay(1);
+    }
+
+    return (uint8_t)suma / muestras;
+}
+
+uint8_t SensorColor::medirAzul() {
+    long suma = 0;
+    uint8_t muestras = 10;
+
+    digitalWrite(PIN_SENSOR_S2, LOW);
+    digitalWrite(PIN_SENSOR_S3, HIGH);
+
+    for(uint8_t i = 0; i < muestras; i++) {
+        suma += pulseIn(PIN_SENSOR_OUT, LOW);
+        delay(1);
+    }
+
+    return (uint8_t)suma / muestras;
+}
+
+uint8_t SensorColor::medirVerde() {
+    long suma = 0;
+    uint8_t muestras = 10;
+
+    digitalWrite(PIN_SENSOR_S2, HIGH);
+    digitalWrite(PIN_SENSOR_S3, HIGH);
+
+    for(uint8_t i = 0; i < muestras; i++) {
+        suma += pulseIn(PIN_SENSOR_OUT, LOW);
+        delay(1);
+    }
+
+    return (uint8_t)suma / muestras;
+}

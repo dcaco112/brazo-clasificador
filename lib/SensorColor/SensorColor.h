@@ -6,5 +6,12 @@ class SensorColor {
     public:
     SensorColor();
 
-    void medirColor();
+    uint8_t medirColor();
+
+    private:
+    uint8_t medirRojo();
+
+    uint8_t medirAzul();
+
+    uint8_t medirVerde();
 };

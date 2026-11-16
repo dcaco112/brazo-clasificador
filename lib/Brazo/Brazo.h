@@ -12,8 +12,6 @@ class Brazo {
 
     void moveTo(uint8_t s, uint8_t g);
 
-    uint8_t getAngulo(uint8_t s);
-
     void irAPose(IdPose id);
 
     void abrirPinza();
@@ -22,6 +20,7 @@ class Brazo {
 
   private:
     uint8_t limitarAngulo(uint8_t s, uint8_t g);
+    
     void escribir(uint8_t s, uint8_t g);
 
     uint16_t ticks_min;
