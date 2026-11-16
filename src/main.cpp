@@ -14,10 +14,11 @@ void setup() {
 
   interfaz.mostrar(F("Brazo robotico"), F("Listo"));
   Serial.println(F("LCD Iniciado"));
+  Serial.println(F("==================================="));
 }
 
 void loop() {
-  brazo.abrirPinza();
-  brazo.cerrarPinza();
-  delay(5000);
+  brazo.irAPose(POSE_REPOSO);
+  brazo.irAPose(POSE_SOBRE_RECOGIDA);
+  delay(20000);
 }

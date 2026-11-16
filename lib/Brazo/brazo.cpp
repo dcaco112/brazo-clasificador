@@ -37,6 +37,29 @@ void Brazo::moveTo(uint8_t s, uint8_t g) {
   }
 }
 
+void Brazo::irAPose(IdPose id) {
+  if (id >= NUM_POSES) {return;}
+
+  Serial.print(F("Yendo a pose "));
+  Serial.println((uint8_t)id);
+
+  for (uint8_t i = 0; i < ART_PINZA; i++) {
+    moveTo(i, POSES[i].angulos[i]);
+  }
+}
+
+void Brazo::abrirPinza() {
+  moveTo(ART_PINZA, PINZA_ABIERTA_GRADOS);
+}
+
+void Brazo::cerrarPinza() {
+  moveTo(ART_PINZA, PINZA_CERRADA_GRADOS);
+}
+
+uint8_t Brazo::limitarAngulo(uint8_t s, uint8_t g) {
+  return constrain(g, ANGULO_MIN[s], ANGULO_MAX[s]);
+}
+
 void Brazo::escribir(uint8_t s, uint8_t g) {
 
   uint16_t ticks = map(g, 0, 180, ticks_min, ticks_max);
@@ -47,14 +70,3 @@ void Brazo::escribir(uint8_t s, uint8_t g) {
   Serial.println(g);
 }
 
-uint8_t Brazo::limitarAngulo(uint8_t s, uint8_t g) {
-  return constrain(g, ANGULO_MIN[s], ANGULO_MAX[s]);
-}
-
-void Brazo::abrirPinza() {
-  moveTo(ART_PINZA, PINZA_ABIERTA_GRADOS);
-}
-
-void Brazo::cerrarPinza() {
-  moveTo(ART_PINZA, PINZA_CERRADA_GRADOS);
-}

@@ -29,22 +29,51 @@ constexpr uint16_t PULSO_MAX = 2400;  // Pulso para 180 grados.
 constexpr uint8_t RANGO_SERVO_GRADOS = 180; 
 constexpr uint8_t PASO_GRADOS = 1;            
 
-// El numero de cada articulacion
+// El numero de cada servo (CON NOMBRE DE ARTICULACIÓN)
 enum Articulacion : uint8_t {
   ART_BASE = 0,
   ART_HOMBRO,
   ART_CODO,
-  ART_MUNECA_VERTICAL,
-  ART_MUNECA_ROTACION,
   ART_PINZA
 };
-constexpr uint8_t NUM_SERVOS = 6;
+constexpr uint8_t NUM_SERVOS = 4;
 
 // Limites seguros por articulacion
-constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {10, 20, 20, 10, 0, 60};
-constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {170, 160, 160, 170, 180, 120};
-constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90, 90, 90};
+constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {10, 20, 20, 10};
+constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {170, 160, 160, 170};
+constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90};
 
 // Pinza.
 constexpr uint8_t PINZA_ABIERTA_GRADOS = 80;
 constexpr uint8_t PINZA_CERRADA_GRADOS = 100;
+
+// ---------- Poses ----------
+
+enum IdPose : uint8_t {
+  POSE_REPOSO = 0,
+  POSE_SOBRE_RECOGIDA,
+  POSE_RECOGIDA,
+  POSE_SOBRE_ROJO,
+  POSE_ROJO,
+  POSE_SOBRE_AZUL,
+  POSE_AZUL,
+  POSE_SOBRE_VERDE,
+  POSE_VERDE,
+  NUM_POSES
+};
+
+struct Pose {
+  uint8_t angulos[ART_PINZA];  // Orden: base, hombro, codo
+};
+
+constexpr Pose POSES[NUM_POSES] = {
+  {{POS_INICIAL[ART_BASE], POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},
+  {{90, 70, 110}},   // SOBRE_RECOGIDA
+  {{90, 110, 70}},   // RECOGIDA
+  {{40, 70, 110}},   // SOBRE_ROJO
+  {{40, 110, 70}},   // ROJO
+  {{140, 70, 110}},  // SOBRE_AZUL
+  {{140, 110, 70}},  // AZUL
+  {{0, 0, 0}},  // SOBRE_VERDE
+  {{0, 0, 0}},  // VERDE
+};

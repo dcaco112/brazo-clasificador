@@ -14,6 +14,8 @@ class Brazo {
 
     uint8_t getAngulo(uint8_t s);
 
+    void irAPose(IdPose id);
+
     void abrirPinza();
 
     void cerrarPinza();
