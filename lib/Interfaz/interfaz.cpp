@@ -9,7 +9,7 @@ void Interfaz::iniciar() {
     lcd.clear();
 }
 
-void Interfaz::mostrar(const __FlashStringHelper* linea1, const __FlashStringHelper* linea2 = nullptr) {
+void Interfaz::mostrarLCD(const __FlashStringHelper* linea1, const __FlashStringHelper* linea2 = nullptr) {
 
     lcd.clear();
     lcd.setCursor(0, 0);

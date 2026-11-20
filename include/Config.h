@@ -30,8 +30,8 @@ enum Articulacion : uint8_t {
 constexpr uint8_t NUM_SERVOS = 4;
 
 // Limites seguros por articulacion
-constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {10, 20, 20, 10};
-constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {170, 160, 160, 170};
+constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {40, 40, 20, 10};
+constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {160, 160, 160, 170};
 constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90};
 
 // Pinza.

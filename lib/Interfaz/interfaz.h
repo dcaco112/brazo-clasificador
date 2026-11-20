@@ -9,7 +9,7 @@ class Interfaz {
 
     void iniciar();
 
-    void mostrar(const __FlashStringHelper* linea1, const __FlashStringHelper* linea2 = nullptr);
+    void mostrarLCD(const __FlashStringHelper* linea1, const __FlashStringHelper* linea2 = nullptr);
     
     private:
     LiquidCrystal_I2C lcd;
