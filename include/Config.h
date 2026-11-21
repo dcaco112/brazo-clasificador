@@ -15,7 +15,10 @@ constexpr uint8_t PIN_LED_VERDE = 11;
 constexpr uint8_t PIN_LED_AZUL = 12;
 constexpr uint8_t PIN_LED_AMARILLO = 13;  // Color no reconocido
 
-// ---------- Servos (SG90, 180 grados) ----------
+constexpr uint8_t PIN_SCL_DRIVER = A5;
+constexpr uint8_t PIN_SDA_DRIVER = A4;
+
+// ---------- Servos (SG90, 180 grados) ----------  
 constexpr uint16_t FRECUENCIA_SERVO_HZ = 50;
 constexpr uint16_t PULSO_MIN = 600;   // Pulso para 0 grados.
 constexpr uint16_t PULSO_MAX = 2400;  // Pulso para 180 grados.
@@ -30,8 +33,8 @@ enum Articulacion : uint8_t {
 constexpr uint8_t NUM_SERVOS = 4;
 
 // Limites seguros por articulacion
-constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {40, 40, 20, 10};
-constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {160, 160, 160, 170};
+constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 30, 20, 10};
+constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 110, 160, 170};
 constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90};
 
 // Pinza.

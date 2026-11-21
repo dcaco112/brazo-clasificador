@@ -19,7 +19,7 @@ uint8_t SensorColor::medirColor() {
 
 }
 
-uint8_t SensorColor::medirRojo() {
+uint16_t SensorColor::medirRojo() {
     long suma = 0;
     uint8_t muestras = 10;
 
@@ -31,10 +31,10 @@ uint8_t SensorColor::medirRojo() {
         delay(1);
     }
 
-    return (uint8_t)suma / muestras;
+    return (uint16_t)(suma / muestras);
 }
 
-uint8_t SensorColor::medirAzul() {
+uint16_t SensorColor::medirAzul() {
     long suma = 0;
     uint8_t muestras = 10;
 
@@ -46,10 +46,10 @@ uint8_t SensorColor::medirAzul() {
         delay(1);
     }
 
-    return (uint8_t)suma / muestras;
+    return (uint16_t) (suma / muestras);
 }
 
-uint8_t SensorColor::medirVerde() {
+uint16_t SensorColor::medirVerde() {
     long suma = 0;
     uint8_t muestras = 10;
 
@@ -61,5 +61,5 @@ uint8_t SensorColor::medirVerde() {
         delay(1);
     }
 
-    return (uint8_t)suma / muestras;
+    return (uint16_t) (suma / muestras);
 }
