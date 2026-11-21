@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <LiquidCrystal_I2C.h>
 
 #include "Config.h"
 #include "Brazo.h"
@@ -23,12 +24,23 @@ void setup() {
   interfaz.iniciar();
   brazo.iniciar();
   interfaz.mostrarLCD(F("Brazo robotico"), F("Listo"));
+  delay(1000);
+}
+
+void color (uint8_t color) {
+  if (color == ROJO) {Serial.println(F("Rojo"));}
+  else if (color == AZUL) {Serial.println(F("Azul"));}
+  else if (color == VERDE) {Serial.println(F("Verde"));}
+  else {Serial.println(F("No hay color detectado"));}
+}
+
+void actualizarPantalla (uint8_t color) {
+  if (color == ROJO){interfaz.mostrarLCD(F("Color:"), F("Rojo"));}
+  else if (color == AZUL){interfaz.mostrarLCD(F("Color:"), F("Azul"));}
+  else if (color == VERDE){interfaz.mostrarLCD(F("Color:"), F("Verde"));}
+  else {interfaz.mostrarLCD(F("Color:"), F("Ninguno"));}
 }
 
 void loop() {
-  uint8_t color = sensorColor.medirColor();
-  if (color = 0) {Serial.println(F("Rojo"));}
-  else if (color = 1) {Serial.println(F("Azul"));}
-  else if (color = 2) {Serial.println(F("Verde"));}
-  else {Serial.println(F("No hay color detectado"));}
+
 }

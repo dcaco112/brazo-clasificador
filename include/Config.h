@@ -15,6 +15,9 @@ constexpr uint8_t PIN_LED_VERDE = 11;
 constexpr uint8_t PIN_LED_AZUL = 12;
 constexpr uint8_t PIN_LED_AMARILLO = 13;  // Color no reconocido
 
+constexpr uint8_t PIN_LCD_SDA = SDA;
+constexpr uint8_t PIN_LCD_SCL = SCL; 
+
 constexpr uint8_t PIN_SCL_DRIVER = A5;
 constexpr uint8_t PIN_SDA_DRIVER = A4;
 
