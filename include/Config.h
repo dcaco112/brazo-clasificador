@@ -90,3 +90,18 @@ constexpr Colores COLORES[NINGUNO] = {
   {{1, 1, 1}},
   {{2, 2, 2}}
 };
+
+struct RangoColor {
+    uint16_t rMin, rMax, aMin, aMax, vMin, vMax;
+};
+
+//                                  r        a        v
+static const RangoColor RANGO_ROJO  = {26, 40,  62, 85,  70, 95};
+static const RangoColor RANGO_AZUL  = {62, 80,  38, 56,  48, 68};
+static const RangoColor RANGO_VERDE = {50, 66,  60, 76,  50, 66};
+
+static bool coincide(uint16_t r, uint16_t a, uint16_t v, const RangoColor &c) {
+    return r >= c.rMin && r <= c.rMax &&
+           a >= c.aMin && a <= c.aMax &&
+           v >= c.vMin && v <= c.vMax;
+}

@@ -3,11 +3,11 @@
 SensorColor::SensorColor() {};
 
 uint8_t SensorColor::medirColor() {
-    uint8_t r = medirRojo();
+    uint16_t r = medirRojo();
     delay(15);
-    uint8_t a = medirAzul();
+    uint16_t a = medirAzul();
     delay(15);
-    uint8_t v = medirVerde();
+    uint16_t v = medirVerde();
     delay(15);
 
     Serial.print(F("r "));
@@ -17,6 +17,10 @@ uint8_t SensorColor::medirColor() {
     Serial.print(F("--- v "));
     Serial.println(v);
 
+    if (coincide(r, a, v, RANGO_ROJO))  return ROJO;
+    if (coincide(r, a, v, RANGO_AZUL))  return AZUL;
+    if (coincide(r, a, v, RANGO_VERDE)) return VERDE;
+    return NINGUNO;
 }
 
 uint16_t SensorColor::medirRojo() {
