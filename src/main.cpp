@@ -22,6 +22,7 @@ void setup() {
   digitalWrite(PIN_SENSOR_S1, LOW);
 
   interfaz.iniciar();
+  Wire.begin();
   brazo.iniciar();
   interfaz.mostrarLCD(F("Brazo robotico"), F("Listo"));
   delay(1000);
@@ -42,5 +43,8 @@ void actualizarPantalla (uint8_t color) {
 }
 
 void loop() {
-
+  brazo.irAPose(POSE_REPOSO);
+  delay(1000);
+  brazo.irAPose(POSE_SOBRE_ROJO);
+  delay(30000);
 }

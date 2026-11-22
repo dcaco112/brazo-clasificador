@@ -36,8 +36,8 @@ enum Articulacion : uint8_t {
 constexpr uint8_t NUM_SERVOS = 4;
 
 // Limites seguros por articulacion
-constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 30, 20, 10};
-constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 110, 160, 170};
+constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 0, 20, 10};
+constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 100, 160, 170};
 constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90};
 
 // Pinza.
@@ -65,9 +65,9 @@ struct Pose {
 
 constexpr Pose POSES[NUM_POSES] = {
   {{POS_INICIAL[ART_BASE], POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},
-  {{90, 70, 110}},   // SOBRE_RECOGIDA
-  {{90, 110, 70}},   // RECOGIDA
-  {{40, 70, 110}},   // SOBRE_ROJO
+  {{160, 30, 60}},   // SOBRE_RECOGIDA
+  {{160, 10, 70}},   // RECOGIDA
+  {{110, 70, 110}},   // SOBRE_ROJO
   {{40, 110, 70}},   // ROJO
   {{140, 70, 110}},  // SOBRE_AZUL
   {{140, 110, 70}},  // AZUL

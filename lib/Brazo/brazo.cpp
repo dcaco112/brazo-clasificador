@@ -43,9 +43,9 @@ void Brazo::irAPose(IdPose id) {
   Serial.print(F("Yendo a pose "));
   Serial.println(id);
 
-  for (uint8_t i = 0; i < ART_PINZA; i++) {
-    moveTo(i, POSES[id].angulos[i]);
-  }
+  moveTo(ART_HOMBRO, POSES[id].angulos[ART_HOMBRO]);
+  moveTo(ART_CODO,   POSES[id].angulos[ART_CODO]);
+  moveTo(ART_BASE,   POSES[id].angulos[ART_BASE]);
 }
 
 void Brazo::abrirPinza() {
