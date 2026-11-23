@@ -36,13 +36,13 @@ enum Articulacion : uint8_t {
 constexpr uint8_t NUM_SERVOS = 4;
 
 // Limites seguros por articulacion
-constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 30, 20, 10};
-constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 110, 160, 170};
-constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90};
+constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 0, 0, 0};
+constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 180, 180, 180};
+constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 170, 160};
 
 // Pinza.
-constexpr uint8_t PINZA_ABIERTA_GRADOS = 80;
-constexpr uint8_t PINZA_CERRADA_GRADOS = 100;
+constexpr uint8_t PINZA_ABIERTA_GRADOS = 140;
+constexpr uint8_t PINZA_CERRADA_GRADOS = 160;
 
 // ---------- Poses ----------
 
@@ -66,13 +66,13 @@ struct Pose {
 constexpr Pose POSES[NUM_POSES] = {
  {{POS_INICIAL[ART_BASE], POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},
  {{35, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},   // SOBRE_RECOGIDA
- {{35, POS_INICIAL[ART_HOMBRO], 90}},   // RECOGIDA
+ {{35, POS_INICIAL[ART_HOMBRO], 60}},   // RECOGIDA
  {{160, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},   // SOBRE_ROJO
- {{160, POS_INICIAL[ART_HOMBRO], 90}},   // ROJO
+ {{160, POS_INICIAL[ART_HOMBRO], 60}},   // ROJO
  {{130, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},  // SOBRE_AZUL
- {{130, POS_INICIAL[ART_HOMBRO], 90}},  // AZUL
+ {{130, POS_INICIAL[ART_HOMBRO], 60}},  // AZUL
  {{70, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},  // SOBRE_VERDE
- {{70, POS_INICIAL[ART_HOMBRO], 90}}  // VERDE
+ {{70, POS_INICIAL[ART_HOMBRO], 60}}  // VERDE
 };
 
 

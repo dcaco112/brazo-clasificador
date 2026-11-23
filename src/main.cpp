@@ -8,8 +8,8 @@ Brazo brazo;
 SensorColor sensorColor;
 
 // ---------- Parametros de tiempo ----------
-constexpr unsigned long ESPERA_SIN_COLOR_MS = 500;  // Espera entre intentos si no hay cubo
-constexpr unsigned long ASENTAR_PINZA_MS = 300;     // Tiempo para que la pinza termine de cerrar/abrir
+constexpr unsigned long ESPERA_SIN_COLOR_MS = 1000;  // Espera entre intentos si no hay cubo
+constexpr unsigned long ASENTAR_PINZA_MS = 1000;     // Tiempo para que la pinza termine de cerrar/abrir
 
 // ---------- Funciones auxiliares ----------
 void imprimirColor(uint8_t c) {
@@ -25,28 +25,34 @@ void clasificarCubo(uint8_t c) {
   IdPose destino;
 
   switch (c) {
-    case ROJO:  sobreDestino = POSE_SOBRE_ROJO;  destino = POSE_ROJO;  break;
-    case AZUL:  sobreDestino = POSE_SOBRE_AZUL;  destino = POSE_AZUL;  break;
-    case VERDE: sobreDestino = POSE_SOBRE_VERDE; destino = POSE_VERDE; break;
+    case ROJO:  sobreDestino = POSE_SOBRE_ROJO; delay(1000); destino = POSE_ROJO;  break;
+    case AZUL:  sobreDestino = POSE_SOBRE_AZUL; delay(1000); destino = POSE_AZUL;  break;
+    case VERDE: sobreDestino = POSE_SOBRE_VERDE; delay(1000); destino = POSE_VERDE; break;
     default: return;
   }
 
   // 1. Recoger
   brazo.abrirPinza();
   brazo.irAPose(POSE_SOBRE_RECOGIDA);
+  delay(2000);
   brazo.irAPose(POSE_RECOGIDA);
   brazo.cerrarPinza();
+  delay(2000);
   delay(ASENTAR_PINZA_MS);
   brazo.irAPose(POSE_SOBRE_RECOGIDA);
+  delay(2000);
 
   // 2. Llevar a la zona de clasificacion
   brazo.irAPose(sobreDestino);
+  delay(2000);
   brazo.irAPose(destino);
+  delay(2000);
 
   // 3. Soltar
   brazo.abrirPinza();
   delay(ASENTAR_PINZA_MS);
   brazo.irAPose(sobreDestino);
+  delay(2000);
 
   // 4. Regresar a la posicion inicial
   brazo.irAPose(POSE_REPOSO);
@@ -83,6 +89,5 @@ void loop() {
    delay(ESPERA_SIN_COLOR_MS);
    return;
  }
- 
  clasificarCubo(detectado);
 }
