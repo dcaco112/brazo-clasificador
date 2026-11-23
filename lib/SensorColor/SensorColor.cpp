@@ -23,7 +23,7 @@ uint8_t SensorColor::medirColor() {
 
 uint16_t SensorColor::medirRojo() {
     long suma = 0;
-    uint8_t muestras = 10;
+    uint8_t muestras = 20;
 
     digitalWrite(PIN_SENSOR_S2, LOW);
     digitalWrite(PIN_SENSOR_S3, LOW);
@@ -38,7 +38,7 @@ uint16_t SensorColor::medirRojo() {
 
 uint16_t SensorColor::medirAzul() {
     long suma = 0;
-    uint8_t muestras = 10;
+    uint8_t muestras = 20;
 
     digitalWrite(PIN_SENSOR_S2, LOW);
     digitalWrite(PIN_SENSOR_S3, HIGH);
@@ -53,7 +53,7 @@ uint16_t SensorColor::medirAzul() {
 
 uint16_t SensorColor::medirVerde() {
     long suma = 0;
-    uint8_t muestras = 10;
+    uint8_t muestras = 20;
 
     digitalWrite(PIN_SENSOR_S2, HIGH);
     digitalWrite(PIN_SENSOR_S3, HIGH);

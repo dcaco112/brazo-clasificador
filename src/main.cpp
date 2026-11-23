@@ -43,9 +43,9 @@ void clasificarCubo(uint8_t c) {
   IdPose destino;
 
   switch (c) {
-    case ROJO:  sobreDestino = POSE_SOBRE_ROJO;  destino = POSE_ROJO;  break;
-    case AZUL:  sobreDestino = POSE_SOBRE_AZUL;  destino = POSE_AZUL;  break;
-    case VERDE: sobreDestino = POSE_SOBRE_VERDE; destino = POSE_VERDE; break;
+    case ROJO:  sobreDestino = POSE_SOBRE_ROJO; delay(PAUSA_ENTRE_POSES_MS); destino = POSE_ROJO;  break;
+    case AZUL:  sobreDestino = POSE_SOBRE_AZUL; delay(PAUSA_ENTRE_POSES_MS); destino = POSE_AZUL;  break;
+    case VERDE: sobreDestino = POSE_SOBRE_VERDE; delay(PAUSA_ENTRE_POSES_MS); destino = POSE_VERDE; break;
     default: return;
   }
 
@@ -54,19 +54,24 @@ void clasificarCubo(uint8_t c) {
   // 1. Recoger
   brazo.abrirPinza();
   moverAPose(POSE_SOBRE_RECOGIDA);
+  delay(PAUSA_ENTRE_POSES_MS);
   moverAPose(POSE_RECOGIDA);
   brazo.cerrarPinza();
   delay(ASENTAR_PINZA_MS);
+  delay(PAUSA_ENTRE_POSES_MS);
   moverAPose(POSE_SOBRE_RECOGIDA);
 
   // 2. Llevar a la zona de clasificacion
   moverAPose(sobreDestino);
+  delay(PAUSA_ENTRE_POSES_MS);
   moverAPose(destino);
+  delay(PAUSA_ENTRE_POSES_MS);
 
   // 3. Soltar
   brazo.abrirPinza();
   delay(ASENTAR_PINZA_MS);
   moverAPose(sobreDestino);
+  delay(PAUSA_ENTRE_POSES_MS);
 
   // 4. Regresar a la posicion inicial
   brazo.irAPose(POSE_REPOSO);
