@@ -17,10 +17,8 @@ uint8_t SensorColor::medirColor() {
     Serial.print(F("--- v "));
     Serial.println(v);
 
-    if (coincide(r, a, v, RANGO_ROJO))  return ROJO;
-    if (coincide(r, a, v, RANGO_AZUL))  return AZUL;
-    if (coincide(r, a, v, RANGO_VERDE)) return VERDE;
-    return NINGUNO;
+    return clasificar(r, a, v);
+
 }
 
 uint16_t SensorColor::medirRojo() {

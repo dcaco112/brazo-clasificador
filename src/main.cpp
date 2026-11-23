@@ -10,22 +10,14 @@ Brazo brazo;
 Interfaz interfaz;
 SensorColor sensorColor;
 
-// ---------- Parametros de tiempo ----------
-constexpr unsigned long ESPERA_SIN_COLOR_MS = 500;  // Espera entre intentos si no hay cubo
-constexpr unsigned long ASENTAR_PINZA_MS = 300;     // Tiempo para que la pinza termine de cerrar/abrir
-constexpr unsigned long ANTIREBOTE_MS = 50;         // Antirrebote del boton
-
 // ---------- Estado del sistema ----------
-// encendidoSolicitado lo cambia el boton (interrupcion).
+// encendidoSolicitado lo cambia el boton.
 // sistemaEncendido es el estado real; solo cambia entre ciclos.
-volatile bool encendidoSolicitado = false;
+volatile bool encendidoSolicitado = true;
 volatile unsigned long ultimoCambioBoton = 0;
-bool sistemaEncendido = false;
+bool sistemaEncendido = true;
 
 // ---------- Boton (interrupcion) ----------
-// Boton con resistencia externa: presionado = HIGH (5V), suelto = LOW (0V).
-// Se usa interrupcion para no perder pulsaciones mientras el brazo esta
-// moviendose (los movimientos son bloqueantes).
 void botonISR() {
   unsigned long ahora = millis();
   if (ahora - ultimoCambioBoton < ANTIREBOTE_MS) return;  // Ignora rebotes
@@ -90,9 +82,9 @@ void clasificarCubo(uint8_t c) {
   IdPose destino;
 
   switch (c) {
-    case ROJO:  sobreDestino = POSE_SOBRE_ROJO;  destino = POSE_ROJO;  break;
-    case AZUL:  sobreDestino = POSE_SOBRE_AZUL;  destino = POSE_AZUL;  break;
-    case VERDE: sobreDestino = POSE_SOBRE_VERDE; destino = POSE_VERDE; break;
+    case ROJO:  sobreDestino = POSE_SOBRE_ROJO; delay(1000);  destino = POSE_ROJO;  break;
+    case AZUL:  sobreDestino = POSE_SOBRE_AZUL; delay(1000); destino = POSE_AZUL;  break;
+    case VERDE: sobreDestino = POSE_SOBRE_VERDE; delay(1000); destino = POSE_VERDE; break;
     default: return;
   }
 
@@ -102,19 +94,25 @@ void clasificarCubo(uint8_t c) {
   // 1. Recoger
   brazo.abrirPinza();
   brazo.irAPose(POSE_SOBRE_RECOGIDA);
+  delay(1000);
   brazo.irAPose(POSE_RECOGIDA);
   brazo.cerrarPinza();
+  delay(1000);
   delay(ASENTAR_PINZA_MS);
   brazo.irAPose(POSE_SOBRE_RECOGIDA);
+  delay(1000);
 
   // 2. Llevar a la zona de clasificacion
   brazo.irAPose(sobreDestino);
+  delay(1000);
   brazo.irAPose(destino);
+  delay(1000);
 
   // 3. Soltar
   brazo.abrirPinza();
   delay(ASENTAR_PINZA_MS);
   brazo.irAPose(sobreDestino);
+  delay(1000);
 
   // 4. Regresar a la posicion inicial
   brazo.irAPose(POSE_REPOSO);
@@ -132,23 +130,21 @@ void setup() {
   pinMode(PIN_SENSOR_S3, OUTPUT);
   pinMode(PIN_SENSOR_OUT, INPUT);
 
-  // El sensor inicia apagado (power down) hasta que se presione el boton
   digitalWrite(PIN_SENSOR_S0, LOW);
   digitalWrite(PIN_SENSOR_S1, LOW);
 
-  // Boton con resistencia pull-down externa
   pinMode(PIN_BOTON, INPUT);
   attachInterrupt(digitalPinToInterrupt(PIN_BOTON), botonISR, CHANGE);
 
   interfaz.iniciar();
-  brazo.iniciar();  // Deja el brazo en la posicion inicial
+  brazo.iniciar();
   interfaz.mostrarLCD(F("Brazo robotico"), F("Listo"));
   delay(1000);
   interfaz.mostrarLCD(F("Sistema en"), F("reposo"));
 }
 
 void loop() {
-  // 1. Atiende cambios de estado pedidos por el boton (solo entre ciclos)
+  // 1. Atiende cambios de estado pedidos por el boton
   if (encendidoSolicitado != sistemaEncendido) {
     if (encendidoSolicitado) {
       encenderSistema();
@@ -162,7 +158,7 @@ void loop() {
     return;
   }
 
-  // 3. Un ciclo: leer color en el punto de recogida (brazo en posicion inicial)
+  // 3. Un ciclo
   uint8_t detectado = sensorColor.medirColor();
   imprimirColor(detectado);
 
@@ -178,6 +174,4 @@ void loop() {
   }
 
   clasificarCubo(detectado);
-  // (el ciclo termina con el brazo en reposo; si se pidio apagar, el
-  //  siguiente loop() lo atiende)
 }

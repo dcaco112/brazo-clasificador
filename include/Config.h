@@ -18,8 +18,8 @@ constexpr uint8_t PIN_LED_AMARILLO = 13;  // Color no reconocido
 constexpr uint8_t PIN_LCD_SDA = SDA;
 constexpr uint8_t PIN_LCD_SCL = SCL; 
 
-constexpr uint8_t PIN_SCL_DRIVER = A5;
-constexpr uint8_t PIN_SDA_DRIVER = A4;
+constexpr uint8_t PIN_SCL_DRIVER = SDA;
+constexpr uint8_t PIN_SDA_DRIVER = SCL;
 
 // ---------- Servos (SG90, 180 grados) ----------  
 constexpr uint16_t FRECUENCIA_SERVO_HZ = 50;
@@ -100,12 +100,25 @@ struct RangoColor {
 };
 
 //                                  r        a        v
-static const RangoColor RANGO_ROJO  = {26, 40,  62, 85,  70, 95};
-static const RangoColor RANGO_AZUL  = {62, 80,  38, 56,  48, 68};
-static const RangoColor RANGO_VERDE = {50, 66,  60, 76,  50, 66};
+// Clasificación por proporciones (valores x100). Funciona aunque cambie la luz.
+constexpr uint16_t ROJO_AR_MIN  = 125;  // a/r >= 1.25  (rojo 1.33-1.35, nada 1.17)
+constexpr uint16_t VERDE_VA_MAX = 106;  // v/a <= 1.06  (verde 1.02-1.03, nada >= 1.09)
+constexpr uint16_t AZUL_AR_MAX  = 103;  // a/r <= 1.03  (azul 0.96, verde >= 1.09)
+constexpr uint16_t AZUL_VA_MIN  = 113;  // v/a >= 1.13  (azul 1.16-1.17, nada <= 1.11)
 
-static bool coincide(uint16_t r, uint16_t a, uint16_t v, const RangoColor &c) {
-    return r >= c.rMin && r <= c.rMax &&
-           a >= c.aMin && a <= c.aMax &&
-           v >= c.vMin && v <= c.vMax;
+static uint8_t clasificar(uint16_t r, uint16_t a, uint16_t v) {
+    if (r == 0 || a == 0) return NINGUNO;      // pulseIn agotó el tiempo
+
+    long ar = (long)a * 100 / r;
+    long va = (long)v * 100 / a;
+
+    if (ar >= ROJO_AR_MIN) return ROJO;
+    if (va <= VERDE_VA_MAX) return VERDE;
+    if (ar <= AZUL_AR_MAX && va >= AZUL_VA_MIN) return AZUL;
+    return NINGUNO;
 }
+
+// ---------- Parametros de tiempo ----------
+constexpr unsigned long ESPERA_SIN_COLOR_MS = 1000;  // Espera entre intentos si no hay cubo
+constexpr unsigned long ASENTAR_PINZA_MS = 500;     // Tiempo para que la pinza termine de cerrar/abrir
+constexpr unsigned long ANTIREBOTE_MS = 50;         // Antirrebote del boton
