@@ -95,17 +95,20 @@ constexpr Colores COLORES[NINGUNO] = {
   {{2, 2, 2}}
 };
 
-struct RangoColor {
-    uint16_t rMin, rMax, aMin, aMax, vMin, vMax;
-};
+// Clasificación por proporciones (valores x100). Funciona aunque cambie la luz.
+constexpr uint16_t ROJO_AR_MIN  = 125;  // a/r >= 1.25  (rojo 1.33-1.35, nada 1.17)
+constexpr uint16_t VERDE_VA_MAX = 106;  // v/a <= 1.06  (verde 1.02-1.03, nada >= 1.09)
+constexpr uint16_t AZUL_AR_MAX  = 103;  // a/r <= 1.03  (azul 0.96, verde >= 1.09)
+constexpr uint16_t AZUL_VA_MIN  = 113;  // v/a >= 1.13  (azul 1.16-1.17, nada <= 1.11)
 
-//                                  r        a        v
-static const RangoColor RANGO_ROJO  = {26, 40,  62, 85,  70, 95};
-static const RangoColor RANGO_AZUL  = {62, 80,  38, 56,  48, 68};
-static const RangoColor RANGO_VERDE = {50, 66,  60, 76,  50, 66};
+static uint8_t clasificar(uint16_t r, uint16_t a, uint16_t v) {
+    if (r == 0 || a == 0) return NINGUNO;      // pulseIn agotó el tiempo
 
-static bool coincide(uint16_t r, uint16_t a, uint16_t v, const RangoColor &c) {
-    return r >= c.rMin && r <= c.rMax &&
-           a >= c.aMin && a <= c.aMax &&
-           v >= c.vMin && v <= c.vMax;
+    long ar = (long)a * 100 / r;
+    long va = (long)v * 100 / a;
+
+    if (ar >= ROJO_AR_MIN) return ROJO;
+    if (va <= VERDE_VA_MAX) return VERDE;
+    if (ar <= AZUL_AR_MAX && va >= AZUL_VA_MIN) return AZUL;
+    return NINGUNO;
 }
