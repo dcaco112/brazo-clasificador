@@ -125,7 +125,7 @@ void clasificarCubo(uint8_t c) {
 
 // ---------- Setup / Loop ----------
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   pinMode(PIN_SENSOR_S0, OUTPUT);
   pinMode(PIN_SENSOR_S1, OUTPUT);
   pinMode(PIN_SENSOR_S2, OUTPUT);
