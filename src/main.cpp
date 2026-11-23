@@ -11,7 +11,7 @@ Interfaz interfaz;
 SensorColor sensorColor;
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
   pinMode(PIN_SENSOR_S0, OUTPUT);
   pinMode(PIN_SENSOR_S1, OUTPUT);
   pinMode(PIN_SENSOR_S2, OUTPUT);
@@ -25,7 +25,35 @@ void setup() {
   Wire.begin();
   brazo.iniciar();
   interfaz.mostrarLCD(F("Brazo robotico"), F("Listo"));
-  delay(1000);
+  delay(2000);
+  brazo.irAPose(POSE_SOBRE_RECOGIDA);
+  brazo.abrirPinza();
+  delay(2000);
+  brazo.irAPose(POSE_RECOGIDA);
+  brazo.cerrarPinza();
+  delay(2000);
+  brazo.irAPose(POSE_SOBRE_ROJO);
+  delay(2000);
+  brazo.irAPose(POSE_ROJO);
+  brazo.abrirPinza();
+  delay(2000);
+  brazo.irAPose(POSE_SOBRE_ROJO);
+  brazo.cerrarPinza();
+  delay(2000);
+  brazo.irAPose(POSE_SOBRE_AZUL);
+  delay(2000);
+  brazo.irAPose(POSE_AZUL);
+  delay(2000);
+  brazo.irAPose(POSE_SOBRE_AZUL);
+  delay(2000);
+  brazo.irAPose(POSE_SOBRE_VERDE);
+  delay(2000);
+  brazo.irAPose(POSE_VERDE);
+  delay(2000);
+  brazo.irAPose(POSE_SOBRE_VERDE);
+  delay(2000);
+  brazo.irAPose(POSE_REPOSO);
+
 }
 
 void color (uint8_t color) {
@@ -43,8 +71,4 @@ void actualizarPantalla (uint8_t color) {
 }
 
 void loop() {
-  brazo.irAPose(POSE_REPOSO);
-  delay(1000);
-  brazo.irAPose(POSE_SOBRE_ROJO);
-  delay(30000);
 }

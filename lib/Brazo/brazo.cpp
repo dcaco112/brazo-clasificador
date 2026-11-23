@@ -30,8 +30,6 @@ void Brazo::moveTo(uint8_t s, uint8_t g) {
     else { nuevo_angulo = angulos[s] - 1;}
 
     angulos[s] = nuevo_angulo;
-    Serial.println(F("Angulo actual: "));
-    Serial.println(angulos[s]);
     escribir(s, nuevo_angulo);
     delay(15);
   }
@@ -64,9 +62,5 @@ void Brazo::escribir(uint8_t s, uint8_t g) {
 
   uint16_t ticks = map(g, 0, 180, ticks_min, ticks_max);
   servo1.setPWM(s, 0, ticks);
-  Serial.print(F("Moviendo servo "));
-  Serial.println(s);
-  Serial.println(F("Moviendo a: "));
-  Serial.println(g);
 }
 

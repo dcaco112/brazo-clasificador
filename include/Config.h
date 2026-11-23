@@ -36,13 +36,13 @@ enum Articulacion : uint8_t {
 constexpr uint8_t NUM_SERVOS = 4;
 
 // Limites seguros por articulacion
-constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 0, 20, 10};
-constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 100, 160, 170};
-constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90};
+constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 0, 0, 0};
+constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 180, 180, 180};
+constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 170, 160};
 
 // Pinza.
-constexpr uint8_t PINZA_ABIERTA_GRADOS = 80;
-constexpr uint8_t PINZA_CERRADA_GRADOS = 100;
+constexpr uint8_t PINZA_ABIERTA_GRADOS = 140;
+constexpr uint8_t PINZA_CERRADA_GRADOS = 160;
 
 // ---------- Poses ----------
 
@@ -65,14 +65,14 @@ struct Pose {
 
 constexpr Pose POSES[NUM_POSES] = {
   {{POS_INICIAL[ART_BASE], POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},
-  {{160, 30, 60}},   // SOBRE_RECOGIDA
-  {{160, 10, 70}},   // RECOGIDA
-  {{110, 70, 110}},   // SOBRE_ROJO
-  {{40, 110, 70}},   // ROJO
-  {{140, 70, 110}},  // SOBRE_AZUL
-  {{140, 110, 70}},  // AZUL
-  {{0, 0, 0}},  // SOBRE_VERDE
-  {{0, 0, 0}}  // VERDE
+  {{35, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},   // SOBRE_RECOGIDA
+  {{35, POS_INICIAL[ART_HOMBRO], 90}},   // RECOGIDA
+  {{160, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},   // SOBRE_ROJO
+  {{160, POS_INICIAL[ART_HOMBRO], 90}},   // ROJO
+  {{130, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},  // SOBRE_AZUL
+  {{130, POS_INICIAL[ART_HOMBRO], 90}},  // AZUL
+  {{70, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},  // SOBRE_VERDE
+  {{70, POS_INICIAL[ART_HOMBRO], 90}}  // VERDE
 };
 
 // Valores de cada unos de los colores (SENSOR TCS320)
@@ -94,17 +94,22 @@ constexpr Colores COLORES[NINGUNO] = {
   {{2, 2, 2}}
 };
 
-struct RangoColor {
-    uint16_t rMin, rMax, aMin, aMax, vMin, vMax;
-};
+// Clasificación por proporciones (valores x100). Funciona aunque cambie la luz.
+constexpr uint16_t R_MAX_VALIDO = 98;   // ambiente vacío da r >= 105
+constexpr uint16_t ROJO_AR_MIN  = 150;  // a/r >= 1.50  (rojo 1.55-1.58, resto <= 1.44)
+constexpr uint16_t VERDE_VA_MAX = 104;  // v/a <= 1.04  (verde 1.00-1.03, azul >= 1.09)
+constexpr uint16_t AZUL_AR_MAX  = 135;  // a/r <= 1.35  (azul 1.25-1.31)
+constexpr uint16_t AZUL_VA_MIN  = 108;  // v/a >= 1.08  (azul 1.09-1.13)
 
-//                                  r        a        v
-static const RangoColor RANGO_ROJO  = {26, 40,  62, 85,  70, 95};
-static const RangoColor RANGO_AZUL  = {62, 80,  38, 56,  48, 68};
-static const RangoColor RANGO_VERDE = {50, 66,  60, 76,  50, 66};
+static uint8_t clasificar(uint16_t r, uint16_t a, uint16_t v) {
+    if (r == 0 || a == 0) return NINGUNO;      // pulseIn agotó el tiempo
+    if (r > R_MAX_VALIDO) return NINGUNO;      // ambiente / no hay cubo
 
-static bool coincide(uint16_t r, uint16_t a, uint16_t v, const RangoColor &c) {
-    return r >= c.rMin && r <= c.rMax &&
-           a >= c.aMin && a <= c.aMax &&
-           v >= c.vMin && v <= c.vMax;
+    long ar = (long)a * 100 / r;
+    long va = (long)v * 100 / a;
+
+    if (ar >= ROJO_AR_MIN) return ROJO;
+    if (va <= VERDE_VA_MAX) return VERDE;
+    if (ar <= AZUL_AR_MAX && va >= AZUL_VA_MIN) return AZUL;
+    return NINGUNO;
 }
