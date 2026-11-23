@@ -36,13 +36,13 @@ enum Articulacion : uint8_t {
 constexpr uint8_t NUM_SERVOS = 4;
 
 // Limites seguros por articulacion
-constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 30, 20, 10};
-constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 110, 160, 170};
-constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 90, 90};
+constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 0, 0, 0};
+constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 180, 180, 180};
+constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 170, 160};
 
 // Pinza.
-constexpr uint8_t PINZA_ABIERTA_GRADOS = 80;
-constexpr uint8_t PINZA_CERRADA_GRADOS = 100;
+constexpr uint8_t PINZA_ABIERTA_GRADOS = 140;
+constexpr uint8_t PINZA_CERRADA_GRADOS = 160;
 
 // ---------- Poses ----------
 
@@ -101,20 +101,22 @@ struct RangoColor {
 
 //                                  r        a        v
 // Clasificación por proporciones (valores x100). Funciona aunque cambie la luz.
-constexpr uint16_t ROJO_AR_MIN  = 125;  // a/r >= 1.25  (rojo 1.33-1.35, nada 1.17)
-constexpr uint16_t VERDE_VA_MAX = 106;  // v/a <= 1.06  (verde 1.02-1.03, nada >= 1.09)
-constexpr uint16_t AZUL_AR_MAX  = 103;  // a/r <= 1.03  (azul 0.96, verde >= 1.09)
-constexpr uint16_t AZUL_VA_MIN  = 113;  // v/a >= 1.13  (azul 1.16-1.17, nada <= 1.11)
+constexpr uint16_t AZUL_AR_MAX  = 115;  // a/r <= 1.15  (azul 1.00, resto >= 1.29)
+constexpr uint16_t AZUL_VA_MIN  = 85;   // v/a >= 0.85  (azul 0.92, resto <= 0.82)
+constexpr uint16_t ROJO_AR_MIN  = 150;  // a/r >= 1.50  (rojo 1.63-1.67, ninguno <= 1.37)
+constexpr uint16_t VERDE_AR_MIN = 120;  // a/r >= 1.20
+constexpr uint16_t VERDE_AR_MAX = 132;  // a/r <= 1.32  (verde 1.29, ninguno >= 1.35)
 
 static uint8_t clasificar(uint16_t r, uint16_t a, uint16_t v) {
-    if (r == 0 || a == 0) return NINGUNO;      // pulseIn agotó el tiempo
+    if (r == 0 || a == 0) return NINGUNO;                       // pulseIn agotó el tiempo
+    if (r > 2000 || a > 2000 || v > 2000) return NINGUNO;       // sensor apagado o sin señal
 
     long ar = (long)a * 100 / r;
     long va = (long)v * 100 / a;
 
-    if (ar >= ROJO_AR_MIN) return ROJO;
-    if (va <= VERDE_VA_MAX) return VERDE;
     if (ar <= AZUL_AR_MAX && va >= AZUL_VA_MIN) return AZUL;
+    if (ar >= ROJO_AR_MIN) return ROJO;
+    if (ar >= VERDE_AR_MIN && ar <= VERDE_AR_MAX) return VERDE;
     return NINGUNO;
 }
 

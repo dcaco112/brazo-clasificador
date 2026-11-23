@@ -101,7 +101,7 @@ void setup() {
 }
 
 void loop() {
-  // Leer color en el punto de recogida (brazo esperando en posicion inicial)
+ // Leer color en el punto de recogida (brazo esperando en posicion inicial)
   uint8_t detectado = sensorColor.medirColor();
   imprimirColor(detectado);
 
