@@ -38,11 +38,15 @@ void Brazo::moveTo(uint8_t s, uint8_t g) {
 void Brazo::irAPose(IdPose id) {
   if (id >= NUM_POSES) {return;}
 
-  Serial.print(F("Yendo a pose "));
-  Serial.println(id);
-
-  for (uint8_t i = 0; i < ART_PINZA; i++) {
-    moveTo(i, POSES[id].angulos[i]);
+  if (id == POSE_SOBRE_RECOGIDA) {
+    moveTo(ART_CODO, POSES[id].angulos[ART_CODO]);
+    moveTo(ART_HOMBRO, POSES[id].angulos[ART_HOMBRO]);
+    moveTo(ART_BASE,  POSES[id].angulos[ART_BASE]);
+}
+  else {
+    moveTo(ART_HOMBRO, POSES[id].angulos[ART_HOMBRO]);
+    moveTo(ART_CODO,   POSES[id].angulos[ART_CODO]);
+    moveTo(ART_BASE,   POSES[id].angulos[ART_BASE]);
   }
 }
 

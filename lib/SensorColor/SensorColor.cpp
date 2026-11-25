@@ -10,13 +10,6 @@ uint8_t SensorColor::medirColor() {
     uint16_t v = medirVerde();
     delay(15);
 
-    Serial.print(F("r "));
-    Serial.print(r);
-    Serial.print(F("--- a "));
-    Serial.print(a);
-    Serial.print(F("--- v "));
-    Serial.println(v);
-
     return clasificar(r, a, v);
 
 }

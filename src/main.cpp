@@ -6,14 +6,16 @@
 
 Brazo brazo;
 SensorColor sensorColor;
-
-constexpr unsigned long PAUSA_ENTRE_POSES_MS = 1000;  // Pausa entre movimientos
+uint8_t contador_rojo = 0;
+uint8_t contador_azul = 0;
+uint8_t contador_verde = 0;
 
 // ---------- LEDs ----------
 void apagarLeds() {
   digitalWrite(PIN_LED_ROJO, LOW);
   digitalWrite(PIN_LED_VERDE, LOW);
   digitalWrite(PIN_LED_AZUL, LOW);
+  digitalWrite(PIN_LED_AMARILLO, LOW);
 }
 
 void encenderLed(uint8_t color) {
@@ -21,15 +23,10 @@ void encenderLed(uint8_t color) {
   if (color == ROJO)       digitalWrite(PIN_LED_ROJO, HIGH);
   else if (color == AZUL)  digitalWrite(PIN_LED_AZUL, HIGH);
   else if (color == VERDE) digitalWrite(PIN_LED_VERDE, HIGH);
+  else if (color == NINGUNO) digitalWrite(PIN_LED_AMARILLO, HIGH);
 }
 
-// ---------- Auxiliares ----------
-void imprimirColor(uint8_t c) {
-  if (c == ROJO)       { Serial.println(F("Rojo")); }
-  else if (c == AZUL)  { Serial.println(F("Azul")); }
-  else if (c == VERDE) { Serial.println(F("Verde")); }
-  else                 { Serial.println(F("No hay color detectado")); }
-}
+// Delay
 
 void moverAPose(IdPose pose) {
   brazo.irAPose(pose);
@@ -37,15 +34,15 @@ void moverAPose(IdPose pose) {
 }
 
 // ---------- Clasificacion ----------
-// Recoge el cubo en el punto de recogida y lo deja en la zona del color.
+
 void clasificarCubo(uint8_t c) {
   IdPose sobreDestino;
   IdPose destino;
 
   switch (c) {
-    case ROJO:  sobreDestino = POSE_SOBRE_ROJO; delay(PAUSA_ENTRE_POSES_MS); destino = POSE_ROJO;  break;
-    case AZUL:  sobreDestino = POSE_SOBRE_AZUL; delay(PAUSA_ENTRE_POSES_MS); destino = POSE_AZUL;  break;
-    case VERDE: sobreDestino = POSE_SOBRE_VERDE; delay(PAUSA_ENTRE_POSES_MS); destino = POSE_VERDE; break;
+    case ROJO:  sobreDestino = POSE_SOBRE_ROJO; Serial.println(F("ROJO")); delay(PAUSA_ENTRE_POSES_MS); destino = POSE_ROJO;  break;
+    case AZUL:  sobreDestino = POSE_SOBRE_AZUL; Serial.println(F("AZUL")); delay(PAUSA_ENTRE_POSES_MS); destino = POSE_AZUL;  break;
+    case VERDE: sobreDestino = POSE_SOBRE_VERDE; Serial.println(F("VERDE")); delay(PAUSA_ENTRE_POSES_MS); destino = POSE_VERDE; break;
     default: return;
   }
 
@@ -95,6 +92,7 @@ void setup() {
   pinMode(PIN_LED_ROJO, OUTPUT);
   pinMode(PIN_LED_VERDE, OUTPUT);
   pinMode(PIN_LED_AZUL, OUTPUT);
+  pinMode(PIN_LED_AMARILLO, OUTPUT);
   apagarLeds();
 
   brazo.iniciar();      // Brazo en posicion inicial
@@ -107,12 +105,19 @@ void setup() {
 void loop() {
  // Leer color en el punto de recogida (brazo esperando en posicion inicial)
   uint8_t detectado = sensorColor.medirColor();
-  imprimirColor(detectado);
 
   if (detectado == NINGUNO) {
+    Serial.println(F("============"));
+    Serial.println(F("COLOR DETECTADO:"));
+    Serial.println(F("NINGUNO"));
+    encenderLed(NINGUNO);
     delay(ESPERA_SIN_COLOR_MS);
     return;
   }
-
-  clasificarCubo(detectado);
+  else {
+    Serial.println(F("============"));
+    Serial.println(F("COLOR DETECTADO:"));
+    clasificarCubo(detectado);
+    return;
+  } 
 }
