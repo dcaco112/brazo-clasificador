@@ -71,7 +71,6 @@ void clasificarCubo(uint8_t c) {
   brazo.abrirPinza();
   delay(ASENTAR_PINZA_MS);
   moverAPose(sobreDestino);
-  delay(PAUSA_ENTRE_POSES_MS);
 
   // 4. Regresar a la posicion inicial
   brazo.irAPose(POSE_REPOSO);

@@ -18,8 +18,8 @@ constexpr uint8_t PIN_LED_AMARILLO = 13;  // Color no reconocido
 constexpr uint8_t PIN_LCD_SDA = SDA;
 constexpr uint8_t PIN_LCD_SCL = SCL; 
 
-constexpr uint8_t PIN_SCL_DRIVER = SDA;
-constexpr uint8_t PIN_SDA_DRIVER = SCL;
+constexpr uint8_t PIN_SCL_DRIVER = SCL;
+constexpr uint8_t PIN_SDA_DRIVER = SDA;
 
 // ---------- Servos (SG90, 180 grados) ----------  
 constexpr uint16_t FRECUENCIA_SERVO_HZ = 50;
@@ -38,7 +38,7 @@ constexpr uint8_t NUM_SERVOS = 4;
 // Limites seguros por articulacion
 constexpr uint8_t ANGULO_MIN[NUM_SERVOS] = {0, 0, 0, 0};
 constexpr uint8_t ANGULO_MAX[NUM_SERVOS] = {180, 180, 180, 180};
-constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 90, 170, 160};
+constexpr uint8_t POS_INICIAL[NUM_SERVOS] = {90, 85, 170, 160};
 
 // Pinza.
 constexpr uint8_t PINZA_ABIERTA_GRADOS = 140;
@@ -66,13 +66,13 @@ struct Pose {
 constexpr Pose POSES[NUM_POSES] = {
  {{POS_INICIAL[ART_BASE], POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},
  {{35, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},   // SOBRE_RECOGIDA
- {{35, 135, 110}},   // RECOGIDA
- {{160, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},   // SOBRE_ROJO
- {{160, 110, 110}},   // ROJO
+ {{35, 135, 98}},   // RECOGIDA
+ {{150, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},   // SOBRE_ROJO
+ {{150, 110, 112}},   // ROJO
  {{110, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},  // SOBRE_AZUL
- {{110, 135, 110}},  // AZUL
+ {{110, 135, 115}},  // AZUL
  {{70, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},  // SOBRE_VERDE
- {{70, 135, 110}}  // VERDE
+ {{70, 135, 115}}  // VERDE
 };
 
 // Valores de cada unos de los colores (SENSOR TCS320)
@@ -98,28 +98,49 @@ struct RangoColor {
     uint16_t rMin, rMax, aMin, aMax, vMin, vMax;
 };
 
-//                                  r        a        v
-// Clasificación por proporciones (valores x100). Funciona aunque cambie la luz.
-constexpr uint16_t AZUL_AR_MAX  = 115;  // a/r <= 1.15  (azul 1.00, resto >= 1.29)
-constexpr uint16_t AZUL_VA_MIN  = 85;   // v/a >= 0.85  (azul 0.92, resto <= 0.82)
-constexpr uint16_t ROJO_AR_MIN  = 150;  // a/r >= 1.50  (rojo 1.63-1.67, ninguno <= 1.37)
-constexpr uint16_t VERDE_AR_MIN = 120;  // a/r >= 1.20
-constexpr uint16_t VERDE_AR_MAX = 132;  // a/r <= 1.32  (verde 1.29, ninguno >= 1.35)
+
+// Clasificación por caída respecto al fondo.
+// Caída % = (fondo - lectura) * 100 / fondo.
+constexpr uint8_t CAIDA_MIN_PCT   = 15;  // el canal que más cae debe caer al menos esto (negro ~8, colores >= 24)
+constexpr uint8_t MARGEN_PCT      = 4;   // ventaja mínima sobre el 2º canal (mínimo observado: 7)
+constexpr uint8_t CAIDA_FONDO_PCT = 3;   // si cae menos que esto, es vacío y el fondo sigue a la luz
 
 static uint8_t clasificar(uint16_t r, uint16_t a, uint16_t v) {
-    if (r == 0 || a == 0) return NINGUNO;                       // pulseIn agotó el tiempo
-    if (r > 2000 || a > 2000 || v > 2000) return NINGUNO;       // sensor apagado o sin señal
+    static uint16_t fondo[3] = {0, 0, 0};  // r, a, v con el punto vacío
+    const uint16_t lectura[3] = {r, a, v};
 
-    long ar = (long)a * 100 / r;
-    long va = (long)v * 100 / a;
+    // Primera lectura = fondo. (Crea una referencia de fondo, para el resto de colores)
+    if (fondo[0] == 0) {
+        for (uint8_t i = 0; i < 3; i++) fondo[i] = lectura[i];
+        return NINGUNO;
+    }
 
-    if (ar <= AZUL_AR_MAX && va >= AZUL_VA_MIN) return AZUL;
-    if (ar >= ROJO_AR_MIN) return ROJO;
-    if (ar >= VERDE_AR_MIN && ar <= VERDE_AR_MAX) return VERDE;
-    return NINGUNO;
+    long caida[3];
+    for (uint8_t i = 0; i < 3; i++) {
+        caida[i] = ((long)fondo[i] - lectura[i]) * 100 / fondo[i];
+    }
+
+    uint8_t mejor = 0;
+    for (uint8_t i = 1; i < 3; i++) if (caida[i] > caida[mejor]) mejor = i;
+
+    long segundo = -1000;
+    for (uint8_t i = 0; i < 3; i++) if (i != mejor && caida[i] > segundo) segundo = caida[i];
+
+    if (caida[mejor] < CAIDA_MIN_PCT) {
+        // Vacío o cubo negro. Solo si es claramente vacío, el fondo sigue a la luz.
+        if (caida[mejor] < CAIDA_FONDO_PCT) {
+            for (uint8_t i = 0; i < 3; i++) {
+                fondo[i] = ((long)fondo[i] * 9 + lectura[i]) / 10;
+            }
+        }
+        return NINGUNO;
+    }
+
+    if (caida[mejor] - segundo < MARGEN_PCT) return NINGUNO;    // empate: no adivinar
+
+    return mejor;  // 0=r, 1=a, 2=v coincide con ROJO, AZUL, VERDE
 }
 
 // ---------- Parametros de tiempo ----------
-constexpr unsigned long ESPERA_SIN_COLOR_MS = 1000;  // Espera entre intentos si no hay cubo
+constexpr unsigned long ESPERA_SIN_COLOR_MS = 1500;  // Espera entre intentos si no hay cubo
 constexpr unsigned long ASENTAR_PINZA_MS = 500;     // Tiempo para que la pinza termine de cerrar/abrir
-constexpr unsigned long ANTIREBOTE_MS = 50;         // Antirrebote del boton
