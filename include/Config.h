@@ -52,8 +52,8 @@ enum IdPose : uint8_t {
   POSE_RECOGIDA,
   POSE_SOBRE_ROJO,
   POSE_ROJO,
-  POSE_ROJO1,
   POSE_ROJO2,
+  POSE_ROJO3,
   POSE_SOBRE_AZUL,
   POSE_AZUL,
   POSE_AZUL2,
@@ -65,6 +65,12 @@ enum IdPose : uint8_t {
   NUM_POSES
 };
 
+// Posiciones de entrega por color. Se rotan para no encimar cubos.
+constexpr uint8_t POSICIONES_POR_ZONA = 3;
+constexpr IdPose DESTINOS_ROJO[POSICIONES_POR_ZONA]  = {POSE_ROJO,  POSE_ROJO2, POSE_ROJO3};
+constexpr IdPose DESTINOS_AZUL[POSICIONES_POR_ZONA]  = {POSE_AZUL,  POSE_AZUL2, POSE_AZUL3};
+constexpr IdPose DESTINOS_VERDE[POSICIONES_POR_ZONA] = {POSE_VERDE, POSE_VERDE2, POSE_VERDE3};
+
 struct Pose {
   uint8_t angulos[ART_PINZA];  // Orden: base, hombro, codo
 };
@@ -75,16 +81,16 @@ constexpr Pose POSES[NUM_POSES] = {
  {{35, 135, 98}},   // RECOGIDA
  {{150, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},   // SOBRE_ROJO
  {{150, 110, 100}},   // ROJO 1
- {{145, 110, 98}},    // ROJO 2
- {{155, 110, 102}},   // ROJO 3
+ {{150, 110, 98}},    // ROJO 2
+ {{150, 110, 86}},   // ROJO 3
  {{110, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},  // SOBRE_AZUL
  {{110, 135, 102}},   // AZUL 1
- {{105, 135, 100}},   // AZUL 2
- {{115, 135, 98}},    // AZUL 3
+ {{110, 135, 100}},   // AZUL 2
+ {{110, 135, 98}},    // AZUL 3
  {{70, POS_INICIAL[ART_HOMBRO], POS_INICIAL[ART_CODO]}},  // SOBRE_VERDE
  {{70, 135, 108}},  //VERDE 1
- {{75, 135, 106}},   // VERDE 2
- {{80, 135, 110}}   // VERDE 3
+ {{70, 135, 106}},   // VERDE 2
+ {{70, 135, 104}}   // VERDE 3
 };
 
 // Valores de cada unos de los colores (SENSOR TCS320)
@@ -155,5 +161,5 @@ static uint8_t clasificar(uint16_t r, uint16_t a, uint16_t v) {
 
 // ---------- Parametros de tiempo ----------
 constexpr unsigned long ESPERA_SIN_COLOR_MS = 1500;  
-constexpr unsigned long ASENTAR_PINZA_MS = 500;     
+constexpr unsigned long ASENTAR_PINZA_MS = 700;     
 constexpr unsigned long PAUSA_ENTRE_POSES_MS = 700;

@@ -10,6 +10,11 @@ uint8_t contador_rojo = 0;
 uint8_t contador_azul = 0;
 uint8_t contador_verde = 0;
 
+uint8_t contador_rojo_total = 0;
+uint8_t contador_azul_total = 0;
+uint8_t contador_verde_total = 0;
+
+
 // ---------- LEDs ----------
 void apagarLeds() {
   digitalWrite(PIN_LED_ROJO, LOW);
@@ -39,10 +44,34 @@ void clasificarCubo(uint8_t c) {
   IdPose sobreDestino;
   IdPose destino;
 
-  switch (c) {
-    case ROJO:  sobreDestino = POSE_SOBRE_ROJO; Serial.println(F("ROJO")); delay(PAUSA_ENTRE_POSES_MS); destino = POSE_ROJO;  break;
-    case AZUL:  sobreDestino = POSE_SOBRE_AZUL; Serial.println(F("AZUL")); delay(PAUSA_ENTRE_POSES_MS); destino = POSE_AZUL;  break;
-    case VERDE: sobreDestino = POSE_SOBRE_VERDE; Serial.println(F("VERDE")); delay(PAUSA_ENTRE_POSES_MS); destino = POSE_VERDE; break;
+    switch (c) {
+    case ROJO:
+      sobreDestino = POSE_SOBRE_ROJO; //Define sobreDestino como la pose correspondiente
+      destino = DESTINOS_ROJO[contador_rojo]; // Actualiza destino a la pose correspondiente
+      contador_rojo = (contador_rojo + 1) % POSICIONES_POR_ZONA; // Actualiza el contador de cubos
+      contador_rojo_total += 1;
+      Serial.println(F("ROJO"));
+      Serial.println();
+      delay(PAUSA_ENTRE_POSES_MS);
+      break;
+    case AZUL:
+      sobreDestino = POSE_SOBRE_AZUL;
+      destino = DESTINOS_AZUL[contador_azul];
+      contador_azul = (contador_azul + 1) % POSICIONES_POR_ZONA;
+      contador_azul_total += 1;
+      Serial.println(F("AZUL"));
+      Serial.println();
+      delay(PAUSA_ENTRE_POSES_MS);
+      break;
+    case VERDE:
+      sobreDestino = POSE_SOBRE_VERDE;
+      destino = DESTINOS_VERDE[contador_verde];
+      contador_verde = (contador_verde + 1) % POSICIONES_POR_ZONA;
+      contador_verde_total += 1;
+      Serial.println(F("VERDE"));
+      Serial.println();
+      delay(PAUSA_ENTRE_POSES_MS);
+      break;
     default: return;
   }
 
@@ -105,6 +134,15 @@ void setup() {
 void loop() {
  // Leer color en el punto de recogida (brazo esperando en posicion inicial)
   uint8_t detectado = sensorColor.medirColor();
+
+  Serial.println();
+  Serial.println(F("CUBOS ROJOS:"));
+  Serial.println(contador_rojo_total);
+  Serial.println(F("CUBOS AZULES:"));
+  Serial.println(contador_azul_total);
+  Serial.println(F("CUBOS VERDE:"));
+  Serial.println(contador_verde_total);
+  Serial.println();
 
   if (detectado == NINGUNO) {
     Serial.println(F("============"));
